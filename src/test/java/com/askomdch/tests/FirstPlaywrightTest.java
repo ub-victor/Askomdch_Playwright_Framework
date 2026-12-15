@@ -71,4 +71,21 @@ public class FirstPlaywrightTest {
             page.close();
         }
     }
+    @Test
+    void clickingFindMoreOPensContactPage(){
+        // Arrange: open the home page
+        Page page = browser.newPage();
+        try{
+            page.navigate("https://askomdch.com/");
+
+            // Act: click the "Find More" link and wait for the URL to change
+            page.getByText("Find More").click();
+            page.waitForURL("**/contact-us/");
+
+            // Assert: check where we ended up
+            assertTrue(page.url().contains("contact-us"), "Unexpected URL" + page.url());
+        }finally{
+            page.close();
+        }
+    }
 }
