@@ -1,5 +1,6 @@
 package com.askomdch.tests;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterAll;
@@ -8,8 +9,10 @@ import org.junit.jupiter.api.Test;
 
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.options.AriaRole;
 
 public class FirstPlaywrightTest {
 
@@ -33,7 +36,7 @@ public class FirstPlaywrightTest {
     void homePageTitleMentionsAskOmDch() {
         Page page = browser.newPage();
         try {
-            page.navigate("https://askomdch.com");
+            page.navigate("https://askomdch.com/");
             String title = page.title();
             System.out.println("Page title: " + title);
             assertTrue(title.contains("AskOmDch"), "Unexpected title: " + title);
@@ -76,6 +79,25 @@ public class FirstPlaywrightTest {
             boolean isVisible = page.getByText("Featured Products").isVisible();
             assertTrue(isVisible,"Featured Product section is not visible");
         }finally{
+            page.close();
+        }
+    }
+    @Test
+    void searchBoxAcceptsTypedTextAndSubmits(){
+        Page page = browser.newPage();
+
+        try {
+            page.navigate("https://askomdch.com/store/");
+
+            Locator searchBox = page.getByRole(AriaRole.SEARCHBOX);
+
+            searchBox.pressSequentially("shirt");
+            searchBox.press("Enter");
+            page.waitForURL(url -> url.contains("s=shirt"));
+
+            assertEquals("shirt", searchBox.inputValue());
+            assertTrue(page.url().contains("s=shirt"), "Unexpected URL: " + page.url());
+        } finally{
             page.close();
         }
     }
