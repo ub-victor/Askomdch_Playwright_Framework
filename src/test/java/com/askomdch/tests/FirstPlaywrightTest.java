@@ -2,8 +2,6 @@ package com.askomdch.tests;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.beans.ConstructorProperties;
-
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -33,27 +31,13 @@ public class FirstPlaywrightTest {
 
     @Test
     void homePageTitleMentionsAskOmDch() {
-
-        // Open a new browser page
         Page page = browser.newPage();
-
         try {
-            // Navigate to the AskOmDch website
             page.navigate("https://askomdch.com");
-
-            // Get the website title
             String title = page.title();
-
-            // Print the title in the console
             System.out.println("Page title: " + title);
-
-            // Verify that the title contains Selenium
-            assertTrue(title.contains("Selenium"),
-                    "Unexpected title: " + title);
-
+            assertTrue(title.contains("AskOmDch"), "Unexpected title: " + title);
         } finally {
-
-            // Always close the page, even if the test fails
             page.close();
         }
     }
@@ -72,18 +56,25 @@ public class FirstPlaywrightTest {
         }
     }
     @Test
-    void clickingFindMoreOPensContactPage(){
-        // Arrange: open the home page
+    void clickingFindMoreOpensContactPage() {
         Page page = browser.newPage();
-        try{
+        try {
             page.navigate("https://askomdch.com/");
-
-            // Act: click the "Find More" link and wait for the URL to change
             page.getByText("Find More").click();
             page.waitForURL("**/contact-us/");
+            assertTrue(page.url().contains("contact-us"), "Unexpected URL: " + page.url());
+        } finally {
+            page.close();
+        }
+    }
+    @Test
+    void featuredProductsSectionIsVisible(){
+        Page page = browser.newPage();
 
-            // Assert: check where we ended up
-            assertTrue(page.url().contains("contact-us"), "Unexpected URL" + page.url());
+        try{
+            page.navigate("https://askomdch.com/");
+            boolean isVisible = page.getByText("Featured Products").isVisible();
+            assertTrue(isVisible,"Featured Product section is not visible");
         }finally{
             page.close();
         }
