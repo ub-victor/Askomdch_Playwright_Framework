@@ -37,7 +37,7 @@ public class FirstPlaywrightTest {
 
     @BeforeEach
     void openNewPage(){
-        page = browser.newPage()
+        page = browser.newPage();
     }
 
     @AfterEach
