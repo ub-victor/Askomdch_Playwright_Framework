@@ -9,8 +9,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.askomdch.config.BrowserOptions;
 import com.microsoft.playwright.Browser;
-import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
@@ -26,12 +26,13 @@ public class FirstPlaywrightTest {
     static void launchBrowser(){
         playwright = Playwright.create();
         browser = playwright.chromium().launch(
-            new BrowserType.LaunchOptions().setHeadless(false)
+            BrowserOptions.launchOptions()
         );
     }
 
     @AfterAll
     static void closeBrowser(){
+        browser.close();
         playwright.close();
     }
 
