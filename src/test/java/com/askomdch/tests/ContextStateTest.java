@@ -25,6 +25,19 @@ public class ContextStateTest {
             first.addCookies(List.of(new Cookie("demo_cookie", "saved-value")
             .setDomain("askomdch")
             .setPath("/")));
+
+            // 2. Save its cookies and storage to a file
+            first.storageState(new BrowserContext.StorageStateOptions().setPath(STATE_FILE));
+            first.close();
+
+
+            // 3. Start a new context form the file: the cookie comes back
+            BrowserContext second = browser.newContext(
+                new Browser.NewContextOptions().setStorageStatePath(STATE_FILE)
+            );
+
+            boolean restored = second.cookies().stream()
+                .anyMatch(c -> c.name.equals("demo_cooke") && c.value.equals("saved-value"));
         }
     }
 }
