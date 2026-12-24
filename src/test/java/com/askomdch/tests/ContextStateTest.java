@@ -22,7 +22,9 @@ public class ContextStateTest {
         ){
             // 1. Set a cooke in one context
             BrowserContext first = browser.newContext();
-            first.addCookies(List.of(new Cookie("demo_cookie", "saved-valuw")));
+            first.addCookies(List.of(new Cookie("demo_cookie", "saved-value")
+            .setDomain("askomdch")
+            .setPath("/")));
         }
     }
 }
