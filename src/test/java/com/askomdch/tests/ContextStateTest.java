@@ -1,5 +1,7 @@
 package com.askomdch.tests;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
@@ -38,6 +40,9 @@ public class ContextStateTest {
 
             boolean restored = second.cookies().stream()
                 .anyMatch(c -> c.name.equals("demo_cooke") && c.value.equals("saved-value"));
+                assertTrue(restored, "The cookie should be restore from the saved state");
+
+                second.close();
         }
     }
 }
