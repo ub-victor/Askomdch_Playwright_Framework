@@ -58,7 +58,7 @@ public class FirstPlaywrightTest {
         page.navigate("https://askomdch.com/contact-us/");
         String currentUrl = page.url();
         System.out.println("Contact Page URL: "+ currentUrl);
-        assertTrue(currentUrl.contains("Contact-us"), "Unexpected URL: "+ currentUrl);
+        assertTrue(currentUrl.contains("contact-us"), "Unexpected URL: "+ currentUrl);
     }
 
     @Test
