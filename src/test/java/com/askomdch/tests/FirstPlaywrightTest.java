@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import com.askomdch.config.BrowserOptions;
 import com.microsoft.playwright.Browser;
+import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
@@ -20,6 +21,7 @@ public class FirstPlaywrightTest {
     private static Playwright playwright;
     private static Browser browser;
     private Page page;
+    private BrowserContext context;
 
 
     @BeforeAll
@@ -37,13 +39,14 @@ public class FirstPlaywrightTest {
     }
 
     @BeforeEach
-    void openNewPage(){
-        page = browser.newPage();
+    void openNewContextAndPage(){
+        context = browser.newContext(BrowserOptions.contextOptions());
+        page = context.newPage();
     }
 
     @AfterEach
-    void closePage(){
-        page.close();
+    void closeContext(){
+        context.close(); // close the page too
     }
 
     @Test
