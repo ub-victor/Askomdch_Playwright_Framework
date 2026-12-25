@@ -17,32 +17,59 @@ import com.microsoft.playwright.options.Cookie;
 public class ContextStateTest {
     private static final Path STATE_FILE = Paths.get("target", "askomdch-state.json");
 
-    @Test
-    void savedStateCanBeReusedInANewContext(){
-        try(Playwright playwright = Playwright.create();
-            Browser browser = playwright.chromium().launch(BrowserOptions.launchOptions())
-        ){
-            // 1. Set a cooke in one context
-            BrowserContext first = browser.newContext();
-            first.addCookies(List.of(new Cookie("demo_cookie", "saved-value")
-            .setDomain("askomdch")
-            .setPath("/")));
+@Test
+void savedStateCanBeReusedInANewContext() {
+    try (Playwright playwright = Playwright.create();
+        Browser browser = playwright.chromium()
+                .launch(BrowserOptions.launchOptions())) {
 
-            // 2. Save its cookies and storage to a file
-            first.storageState(new BrowserContext.StorageStateOptions().setPath(STATE_FILE));
-            first.close();
+        // 1. Create the first context
+        BrowserContext first = browser.newContext();
 
+        // 2. Add a cookie
+        first.addCookies(List.of(
+                new Cookie("demo_cookie", "saved-value")
+                        .setDomain("askomdch.com")
+                        .setPath("/")
+        ));
 
-            // 3. Start a new context form the file: the cookie comes back
-            BrowserContext second = browser.newContext(
-                new Browser.NewContextOptions().setStorageStatePath(STATE_FILE)
-            );
+        // Check the cookie before saving
+        System.out.println("FIRST CONTEXT COOKIES:");
+        first.cookies().forEach(cookie ->
+                System.out.println(cookie.name + " = " + cookie.value)
+        );
 
-            boolean restored = second.cookies().stream()
-                .anyMatch(c -> c.name.equals("demo_cooke") && c.value.equals("saved-value"));
-                assertTrue(restored, "The cookie should be restore from the saved state");
+        // 3. Save storage state
+        first.storageState(
+                new BrowserContext.StorageStateOptions()
+                        .setPath(STATE_FILE)
+        );
 
-                second.close();
-        }
+        first.close();
+
+        // 4. Create a new context using saved state
+        BrowserContext second = browser.newContext(
+                new Browser.NewContextOptions()
+                        .setStorageStatePath(STATE_FILE)
+        );
+
+        // 5. Inspect restored cookies
+        System.out.println("SECOND CONTEXT COOKIES:");
+
+        second.cookies().forEach(cookie ->
+                System.out.println(cookie.name + " = " + cookie.value)
+        );
+
+        boolean restored = second.cookies().stream()
+                .anyMatch(cookie ->
+                        cookie.name.equals("demo_cookie")
+                        && cookie.value.equals("saved-value")
+                );
+
+        second.close();
+
+        assertTrue(restored,
+                "The cookie should be restored from the saved state");
     }
+}
 }
