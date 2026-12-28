@@ -1,5 +1,8 @@
 package com.askomdch.tests;
 
+import org.junit.jupiter.api.BeforeAll;
+
+import com.askomdch.config.BrowserOptions;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Page;
@@ -12,5 +15,9 @@ public class LocatorBasicsTest {
     private Page page;
 
 
-    
+    @BeforeAll
+    static void launchBrowser(){
+        playwright = Playwright.create();
+        browser = playwright.chromium().launch(BrowserOptions.launchOptions());
+    }
 }

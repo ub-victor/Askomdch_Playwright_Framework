@@ -16,7 +16,7 @@ class BrowserConfigTest {
     @Test
     void contextOptionsSetViewportAndBaseUrl() {
         try (Playwright playwright = Playwright.create();
-             Browser browser = playwright.chromium().launch(BrowserOptions.launchOptions())) {
+            Browser browser = playwright.chromium().launch(BrowserOptions.launchOptions())) {
 
             BrowserContext context = browser.newContext(BrowserOptions.contextOptions());
             Page page = context.newPage();
