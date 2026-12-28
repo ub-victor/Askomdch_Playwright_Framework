@@ -81,7 +81,7 @@ class LocatorBasicsTest {
         Locator textBoxes = page.getByRole(AriaRole.TEXTBOX);
         int count = textBoxes.count();
         System.out.println("Text boxes on contact page: " + count);
-        System.out.println("Textareas on contact page: "+ page.locator("textarea").count());
+        System.out.println("Textareas on contact page: " + page.locator("textarea").count());
 
         for (int i = 0; i < count; i ++){
             Locator box = textBoxes.nth(i);
