@@ -76,7 +76,7 @@ class LocatorBasicsTest {
         //Discover test: it prints what the page exposes so we can choose locators
 
         //It has no assertions yet , because we don't know the fields.
-        page.navigate("https://askomdch.com/contact-us/");
+        page.navigate("https://askomdch.com/account/");
 
         Locator textBoxes = page.getByRole(AriaRole.TEXTBOX);
         int count = textBoxes.count();
