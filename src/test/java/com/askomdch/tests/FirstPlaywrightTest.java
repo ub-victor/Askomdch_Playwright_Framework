@@ -83,4 +83,12 @@ public class FirstPlaywrightTest {
         assertEquals("jeans", searchBox.inputValue());
         assertTrue(page.url().contains("s=jeans"), "Unexpected URL:" + page.url());
     }
+
+    @Test
+    void clickingFindMoreOpensContactPage(){
+        page.navigate("https://askomdch.com/");
+        page.getByText("Find More").click();
+        page.waitForURL("**/contact-us/");
+        assertTrue(page.url().contains("contact-us"), "Unexpected URL:" + page.url());
+    }
 }
