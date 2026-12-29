@@ -71,45 +71,29 @@ class LocatorBasicsTest {
         assertEquals(1, searchBox.count(), "Expected exactly one search box");
     }
 
-    /*
     
     @Test
-    void discoverFormFieldsContactPage(){
-        //Discover test: it prints what the page exposes so we can choose locators
-
-        //It has no assertions yet , because we don't know the fields.
+    void uniqueLabelsMatchOneField() {
         page.navigate("https://askomdch.com/account/");
 
-        Locator textBoxes = page.getByRole(AriaRole.TEXTBOX);
-        int count = textBoxes.count();
-        System.out.println("Text boxes on contact page: " + count);
-        System.out.println("Textareas on contact page: " + page.locator("textarea").count());
-
-        for (int i = 0; i < count; i ++){
-            Locator box = textBoxes.nth(i);
-            System.out.println(" #" + i
-                    + " name="+ box.getAttribute("name")
-                    + " placeholder=" + box.getAttribute("placeholder")
-                    + " aria-label=" + box.getAttribute("aria-label")
-            );
-        }
-    }
-     */
-    @Test
-    void uniqueLabelsMatchOneFieldAndDuplicateLabelsMatchTwo(){
-        page.navigate("https://askomdch.com/account/");
-
-        System.out.println("Username or email matches: " + page.getByLabel("Username or email address").count());
-        System.out.println("Email address matches: " + page.getByLabel("Email address").count());
-        System.out.println("Username matches: "+ page.getByLabel("Username").count());
-        System.out.println("Password matches: " + page.getByLabel("Password").count());
-
-        // Unique labels: exactly one match each
+        // "Username or email address" appears only once
         assertEquals(1, page.getByLabel("Username or email address").count());
-        assertEquals(2, page.getByLabel("Email address").count());
 
-        // Duplicate label: the login and register forms both have "Password"
+        // "Email address" also matches the login label, so scope to the register form
+        Locator registerEmail = page.locator("form.woocommerce-form-register")
+                .getByLabel("Email address");
+        assertEquals(1, registerEmail.count());
+    }
+
+    @Test
+    void duplicateLabelsMatchTwoFields() {
+        page.navigate("https://askomdch.com/account/");
+
+        // "Password" appears in both forms
         assertEquals(2, page.getByLabel("Password").count());
+
+        // "Username" matches both the login and register labels
+        assertEquals(2, page.getByLabel("Username").count());
     }
 
     @Test
@@ -132,7 +116,9 @@ class LocatorBasicsTest {
         // Enter a username
         username.fill("test_user");
 
-        //Veify the entered value
+        //Verify the entered value
         assertEquals("test_user", username.inputValue());
     }
+
+
 }
