@@ -120,5 +120,24 @@ class LocatorBasicsTest {
         assertEquals("test_user", username.inputValue());
     }
 
+    @Test
+    void testIdLocatorFieldsButtonByDataTestID(){
+        page.setContent("""
+            <form>
+                <label for="name">Name</label>
+                <input id="name" data-testid="customer-name">
+                <button data-testid="save-customer">Save</button>
+            </form>
+        """);
+
+        Locator save = page.getByTestId("save-customer");
+        assertEquals(1, save.count());
+        assertEquals("Save", save.textContent());
+
+
+        page.getByTestId("customer-name").fill("Java Doe");
+        assertEquals("jane Doe", page.getByTestId("customer-name").inputValue());
+    }
+
 
 }
