@@ -96,7 +96,7 @@ class LocatorBasicsTest {
     }
      */
     @Test
-    void uniqueLabelsMatchOneFieldAndDuplicateLabelsMatcgTwo(){
+    void uniqueLabelsMatchOneFieldAndDuplicateLabelsMatchTwo(){
         page.navigate("https://askomdch.com/account/");
 
         // Unique labels: exactly one match each
@@ -114,6 +114,6 @@ class LocatorBasicsTest {
         //Scope to the login form first, then find the field inside it
         Locator loginPassword = page.locator("form.woocommerce-form-login")
             .getByLabel("Password");
-        assertEquals(1, page.getByLabel("Password").count());
+        assertEquals(1, loginPassword.count());
     }
 }
