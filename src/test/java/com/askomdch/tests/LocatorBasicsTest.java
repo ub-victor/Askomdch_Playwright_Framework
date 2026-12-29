@@ -3,6 +3,8 @@ package com.askomdch.tests;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -135,8 +137,27 @@ class LocatorBasicsTest {
         assertEquals("Save", save.textContent());
 
 
-        page.getByTestId("customer-name").fill("Java Doe");
-        assertEquals("jane Doe", page.getByTestId("customer-name").inputValue());
+        page.getByTestId("customer-name").fill("Jane Doe");
+        assertEquals("Jane Doe", page.getByTestId("customer-name").inputValue());
+    }
+
+    @Test
+    void collectionLocatorsCountPickAndReadItems() {
+        page.setContent("""
+            <ul>
+                <li>Blue Shoes</li>
+                <li>Denim Blue Jeans</li>
+                <li>Anchor Bracelet</li>
+            </ul>
+        """);
+
+        Locator products = page.getByRole(AriaRole.LISTITEM);
+
+        assertEquals(3, products.count());
+        assertEquals("Denim Blue Jeans", products.nth(1).textContent());
+        assertEquals("Anchor Bracelet", products.last().textContent());
+        assertEquals(
+            List.of("Blue Shoes", "Denim Blue Jeans", "Anchor Bracelet"), products.allTextContents());
     }
 
 
