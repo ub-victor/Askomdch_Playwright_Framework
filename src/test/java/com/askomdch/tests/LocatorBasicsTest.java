@@ -102,5 +102,18 @@ class LocatorBasicsTest {
         // Unique labels: exactly one match each
         assertEquals(1, page.getByLabel("Username or email address").count());
         assertEquals(1, page.getByLabel("Email address").count());
+
+        // Duplicate label: the lofin and register forms both have "Password"
+        assertEquals(2, page.getByLabel("Password").count());
+    }
+
+    @Test
+    void scopePasswordLocationFindsTheLoginField(){
+        page.navigate("https://askomdch.com/account/");
+
+        //Scope to the login form first, then find the field inside it
+        Locator loginPassword = page.locator("form.woocommerce-form-login")
+            .getByLabel("Password");
+        assertEquals(1, page.getByLabel("Password").count());
     }
 }
