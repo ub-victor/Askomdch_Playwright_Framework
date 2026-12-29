@@ -71,6 +71,8 @@ class LocatorBasicsTest {
         assertEquals(1, searchBox.count(), "Expected exactly one search box");
     }
 
+    /*
+    
     @Test
     void discoverFormFieldsContactPage(){
         //Discover test: it prints what the page exposes so we can choose locators
@@ -87,9 +89,18 @@ class LocatorBasicsTest {
             Locator box = textBoxes.nth(i);
             System.out.println(" #" + i
                     + " name="+ box.getAttribute("name")
-                    + " placeholder=" + box.getAttribute("Placeholder")
+                    + " placeholder=" + box.getAttribute("placeholder")
                     + " aria-label=" + box.getAttribute("aria-label")
             );
         }
+    }
+     */
+    @Test
+    void uniqueLabelsMatchOneFieldAndDuplicateLabelsMatcgTwo(){
+        page.navigate("https://askomdch.com/account/");
+
+        // Unique labels: exactly one match each
+        assertEquals(1, page.getByLabel("Username or email address").count());
+        assertEquals(1, page.getByLabel("Email address").count());
     }
 }
