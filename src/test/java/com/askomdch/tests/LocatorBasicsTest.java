@@ -96,24 +96,43 @@ class LocatorBasicsTest {
     }
      */
     @Test
-void uniqueLabelsMatchOneFieldAndDuplicateLabelsMatchTwo() {
-    page.navigate("https://askomdch.com/account/");
+    void uniqueLabelsMatchOneFieldAndDuplicateLabelsMatchTwo(){
+        page.navigate("https://askomdch.com/account/");
 
-    // Unique labels: exactly one match each
-    assertEquals(1, page.getByLabel("Username or email address").count());
-    assertEquals(1, page.getByLabel("Email address").count());
+        System.out.println("Username or email matches: " + page.getByLabel("Username or email address").count());
+        System.out.println("Email address matches: " + page.getByLabel("Email address").count());
+        System.out.println("Username matches: "+ page.getByLabel("Username").count());
+        System.out.println("Password matches: " + page.getByLabel("Password").count());
 
-    // Duplicate label: the login and register forms both have "Password"
-    assertEquals(2, page.getByLabel("Password").count());
-}
+        // Unique labels: exactly one match each
+        assertEquals(1, page.getByLabel("Username or email address").count());
+        assertEquals(2, page.getByLabel("Email address").count());
 
-@Test
-void scopedPasswordLocatorFindsTheLoginField() {
-    page.navigate("https://askomdch.com/account/");
+        // Duplicate label: the login and register forms both have "Password"
+        assertEquals(2, page.getByLabel("Password").count());
+    }
 
-    // Scope to the login form first, then find the field inside it
-    Locator loginPassword = page.locator("form.woocommerce-form-login")
+    @Test
+    void scopePasswordLocationFindsTheLoginField(){
+        page.navigate("https://askomdch.com/account/");
+
+        //Scope to the login form first, then find the field inside it
+        Locator loginPassword = page.locator("form.woocommerce-form-login")
             .getByLabel("Password");
-    assertEquals(1, loginPassword.count());
-}
+        assertEquals(1, loginPassword.count());
+    }
+
+    @Test
+    void loginUsernameCanBeFilledAndReadBack(){
+        page.navigate("https://askomdch.com/account/");
+
+        //Find the login username field
+        Locator username = page.getByLabel("Username or email address");
+
+        // Enter a username
+        username.fill("test_user");
+
+        //Veify the entered value
+        assertEquals("test_user", username.inputValue());
+    }
 }
