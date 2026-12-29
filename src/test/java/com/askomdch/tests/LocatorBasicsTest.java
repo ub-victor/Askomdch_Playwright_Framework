@@ -158,6 +158,17 @@ class LocatorBasicsTest {
         assertEquals("Anchor Bracelet", products.last().textContent());
         assertEquals(
             List.of("Blue Shoes", "Denim Blue Jeans", "Anchor Bracelet"), products.allTextContents());
+        assertEquals(0, products.nth(5).count());
+    }
+
+    @Test
+    void printAllShopNowLinks(){
+        page.navigate("https://askomdch.com/");
+
+        Locator shopNowLinks = page.getByText("Shop Now");
+        assertTrue(shopNowLinks.count()>0, "No Shop Now links found");
+        System.out.println("Number of shop Now elements: "+ shopNowLinks.count());
+        System.out.println("Shop Now texts: " + shopNowLinks.allTextContents());
     }
 
 
