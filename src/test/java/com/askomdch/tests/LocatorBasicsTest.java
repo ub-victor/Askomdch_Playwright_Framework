@@ -279,7 +279,17 @@ class LocatorBasicsTest {
     void liveDemoLoginFormUsesStableLocators(){
         page.navigate("https://askomdch.com/account/");
 
-        
+        // Scope to the login form so every search stays inside it
+        Locator loginForm = page.locator("form.woocommerce-form-login");
+
+        Locator usename = loginForm.getByLabel("Username or email address");
+        Locator password = loginForm.getByLabel("Password");
+        Locator rememberMe = loginForm.getByLabel("Remember me");
+        Locator loginButton = loginForm.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Log in"));
+        Locator lostPassword = loginForm.getByRole(AriaRole.LINK, new Locator.GetByRoleOptions().setName("Lost your password"));
+
+        // Fake data only. The login button is never clicked
+        assertEquals("test_user", usename.inputValue());
     }
 
 }
