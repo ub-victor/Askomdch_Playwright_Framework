@@ -265,7 +265,7 @@ class LocatorBasicsTest {
         // Find the section containing the text "Billing"
         Locator billingSection = page.locator("section")
             .filter(new Locator.FilterOptions().setHasText("Billing"));
-            
+
             //
     }
 
