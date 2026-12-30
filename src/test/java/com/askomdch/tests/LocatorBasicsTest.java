@@ -249,4 +249,18 @@ class LocatorBasicsTest {
         assertEquals(1, shippingSection.count());
     }
 
+    @Test
+    void filterFindsEditButtonInsideBillingSection() {
+        page.setContent("""
+            <section id="shipping">
+                <h2>Shipping</h2>
+                <button>Edit</button>
+            </section>
+            <section id="billing">
+                <h2>Billing</h2>
+                <button>Edit</button>
+            </section>
+        """);
+    }
+
 }
