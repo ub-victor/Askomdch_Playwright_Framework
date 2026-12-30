@@ -220,6 +220,8 @@ class LocatorBasicsTest {
     }
 
     @Test
-    
+    void nestedLocatorScopeSearchToOneSection(){
+        
+    }
 
 }
