@@ -17,6 +17,7 @@ import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.Locator.GetByRoleOptions;
 import com.microsoft.playwright.options.AriaRole;
 
 class LocatorBasicsTest {
@@ -233,7 +234,19 @@ class LocatorBasicsTest {
         """);
 
         //Two Edit button on the page
-        
+        assertEquals(2, page.getByRole(AriaRole.BUTTON,
+        new Page.GetByRoleOptions().setName("Edit")).count());
+
+        // Scope to the billing section, then find the button inside it
+        Locator billingEdit = page.locator("#billing")
+            .getByRole(AriaRole.BUTTON, new GetByRoleOptions().setName("Edit"));
+        assertEquals(1, billingEdit.count());
+
+        //filter keeps only the section  that contains the text "Shipping"
+
+        Locator shippingSection = page.locator("section")
+            .filter(new Locator.FilterOptions().setHasText("Shipping"));
+        assertEquals(1, shippingSection.count());
     }
 
 }
