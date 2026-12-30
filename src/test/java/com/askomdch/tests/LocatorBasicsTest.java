@@ -175,7 +175,7 @@ class LocatorBasicsTest {
     void cssLocatorsFindElementsByIdClassAndAttribute(){
         page.setContent("""
             <div class="card">
-                <h2 id="title>Order summary</h2>
+                <h2 id="title">Order summary</h2>
                 <button class="btn primary" data-action="pay">Pay now</button>
                 <button class="btn">Cancel</button>
             </div>
@@ -204,6 +204,19 @@ class LocatorBasicsTest {
 
         // The name attribute repeats across the login and register forms
         assertEquals(2, page.locator("input[name='password']").count());
+    }
+
+    @Test
+    void cssNotSelectorFindsCancelButton() {
+        page.setContent("""
+            <div class="card">
+                <h2 id="title">Order summary</h2>
+                <button class="btn primary" data-action="pay">Pay now</button>
+                <button class="btn">Cancel</button>
+            </div>
+        """);
+
+        assertEquals("Cancel", page.locator(".btn:not(.primary)").textContent());
     }
 
 }
