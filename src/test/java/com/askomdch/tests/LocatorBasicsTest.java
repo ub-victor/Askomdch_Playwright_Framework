@@ -276,5 +276,8 @@ class LocatorBasicsTest {
     }
 
     @Test
+    void liveDemoLoginFormUsesStableLocators(){
+        
+    }
 
 }
