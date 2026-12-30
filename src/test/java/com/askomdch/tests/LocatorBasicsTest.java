@@ -226,7 +226,9 @@ class LocatorBasicsTest {
                 <h2>Shipping</h2>
                 <button>Edit</button>
             </section>
-            <section>
+            <section id="billing">
+                <h2>Billing</h2>
+                <button>Edit</button>
             </section>
         """);
     }
