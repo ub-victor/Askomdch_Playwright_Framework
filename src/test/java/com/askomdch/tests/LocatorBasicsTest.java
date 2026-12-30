@@ -221,7 +221,9 @@ class LocatorBasicsTest {
 
     @Test
     void nestedLocatorScopeSearchToOneSection(){
-        
+        page.setContent("""
+            <section></section>
+        """);
     }
 
 }
