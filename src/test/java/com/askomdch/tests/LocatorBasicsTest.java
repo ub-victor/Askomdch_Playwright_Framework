@@ -261,6 +261,12 @@ class LocatorBasicsTest {
                 <button>Edit</button>
             </section>
         """);
+
+        // Find the section containing the text "Billing"
+        Locator billingSection = page.locator("section")
+            .filter(new Locator.FilterOptions().setHasText("Billing"));
+            
+            //
     }
 
 }
