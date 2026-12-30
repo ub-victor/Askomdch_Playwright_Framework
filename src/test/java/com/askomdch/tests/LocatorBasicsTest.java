@@ -288,6 +288,8 @@ class LocatorBasicsTest {
         Locator loginButton = loginForm.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Log in"));
         Locator lostPassword = loginForm.getByRole(AriaRole.LINK, new Locator.GetByRoleOptions().setName("Lost your password"));
 
+        
+        
         // Fake data only. The login button is never clicked
         assertEquals("test_user", usename.inputValue());
     }
