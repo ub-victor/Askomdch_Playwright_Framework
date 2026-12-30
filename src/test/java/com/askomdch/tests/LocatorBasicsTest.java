@@ -222,7 +222,12 @@ class LocatorBasicsTest {
     @Test
     void nestedLocatorScopeSearchToOneSection(){
         page.setContent("""
-            <section></section>
+            <section id="shipping">
+                <h2>Shipping</h2>
+                <button>Edit</button>
+            </section>
+            <section>
+            </section>
         """);
     }
 
