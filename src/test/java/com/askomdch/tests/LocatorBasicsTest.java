@@ -171,5 +171,39 @@ class LocatorBasicsTest {
         System.out.println("Shop Now texts: " + shopNowLinks.allTextContents());
     }
 
+    @Test
+    void cssLocatorsFindElementsByIdClassAndAttribute(){
+        page.setContent("""
+            <div class="card">
+                <h2 id="title>Order summary</h2>
+                <button class="btn primary" data-action="pay">Pay now</button>
+                <button class="btn">Cancel</button>
+            </div>
+        """);
+
+        //By id: unique on the page
+        assertEquals("Order summary", page.locator("#title").textContent());
+
+        //By class: can match several elements
+        assertEquals(2, page.locator(".btn").count());
+
+        //By attribute value
+        assertEquals("Pay now", page.locator(".cart > button[data-action='pay']").textContent());
+
+        // Direct child of .card that has the primary class
+        assertEquals("Pay now", page.locator(".card > button.primary").textContent());
+    }
+
+
+    @Test
+    void cssIdLocationFindsLoginUsernameButNameIsAmbiguous(){
+        page.navigate("https://askomdch.com/account/");
+
+        //The id is unique on the page
+        assertEquals(1, page.locator("#username").count());
+
+        // The name attribute repeats across the login and register forms
+        assertEquals(2, page.locator("input[name='password']").count());
+    }
 
 }
