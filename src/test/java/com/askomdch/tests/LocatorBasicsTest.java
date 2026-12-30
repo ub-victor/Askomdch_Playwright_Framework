@@ -231,6 +231,9 @@ class LocatorBasicsTest {
                 <button>Edit</button>
             </section>
         """);
+
+        //Two Edit button on the page
+        
     }
 
 }
