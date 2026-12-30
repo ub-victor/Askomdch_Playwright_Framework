@@ -286,7 +286,9 @@ class LocatorBasicsTest {
         Locator password = loginForm.getByLabel("Password");
         Locator rememberMe = loginForm.getByLabel("Remember me");
         Locator loginButton = loginForm.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Log in"));
-        Locator lostPassword = loginForm.getByRole(AriaRole.LINK, new Locator.GetByRoleOptions().setName("Lost your password"));
+        Locator lostPassword = loginForm.getByRole(AriaRole.LINK,
+            new Locator.GetByRoleOptions().setName("Lost your password?"));
+
 
         username.fill("test_user");
         password.fill("not-real");
@@ -294,10 +296,36 @@ class LocatorBasicsTest {
 
         // Fake data only. The login button is never clicked
         assertEquals("test_user", username.inputValue());
-        assertEquals("not-real", lostPassword.inputValue());
+        assertEquals("not-real", password.inputValue());
         assertTrue(rememberMe.isChecked(), "Remember me should be checked");
         assertEquals(1, loginButton.count());
         assertEquals(1, lostPassword.count());
+    }
+
+    @Test
+    void liveDemoRegisterFormUsesStableLocators() {
+        page.navigate("https://askomdch.com/account/");
+
+        // Scope to the register form
+        Locator registerForm = page.locator("form.woocommerce-form-register");
+
+        // Locate fields using their labels
+        Locator username = registerForm.getByLabel("Username");
+        Locator email = registerForm.getByLabel("Email address");
+
+        // Fill with fake data
+        username.fill("test_register_user");
+        email.fill("test_register@example.com");
+
+        // Verify entered values
+        assertEquals("test_register_user", username.inputValue());
+        assertEquals("test_register@example.com", email.inputValue());
+
+        // Confirm both fields exist exactly once
+        assertEquals(1, username.count());
+        assertEquals(1, email.count());
+
+        // Register button is intentionally never clicked
     }
 
 }
