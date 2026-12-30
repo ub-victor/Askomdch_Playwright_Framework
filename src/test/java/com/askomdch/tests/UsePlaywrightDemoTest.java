@@ -13,6 +13,6 @@ public class UsePlaywrightDemoTest {
         page.navigate("https://askomdch.com/");
         String title = page.title();
         System.out.println("Page title: "+ title);
-        assertTrue(title.contains("AskOmDch"), "Unexpected title");
+        assertTrue(title.contains("AskOmDch"), "Unexpected title" + title);
     }
 }
