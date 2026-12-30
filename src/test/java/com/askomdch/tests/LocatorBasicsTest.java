@@ -296,7 +296,7 @@ class LocatorBasicsTest {
         assertEquals("test_user", username.inputValue());
         assertEquals("not-real", lostPassword.inputValue());
         assertTrue(rememberMe.isChecked(), "Remember me should be checked");
-        
+        assertEquals(1, loginButton.count());
     }
 
 }
