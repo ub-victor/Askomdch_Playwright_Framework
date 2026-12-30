@@ -188,7 +188,7 @@ class LocatorBasicsTest {
         assertEquals(2, page.locator(".btn").count());
 
         //By attribute value
-        assertEquals("Pay now", page.locator(".cart > button[data-action='pay']").textContent());
+        assertEquals("Pay now", page.locator(".card > button[data-action='pay']").textContent());
 
         // Direct child of .card that has the primary class
         assertEquals("Pay now", page.locator(".card > button.primary").textContent());
