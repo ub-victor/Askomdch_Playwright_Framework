@@ -277,6 +277,8 @@ class LocatorBasicsTest {
 
     @Test
     void liveDemoLoginFormUsesStableLocators(){
+        page.navigate("https://askomdch.com/account/");
+
         
     }
 
