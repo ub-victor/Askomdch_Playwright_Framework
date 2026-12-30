@@ -249,7 +249,7 @@ class LocatorBasicsTest {
         assertEquals(1, shippingSection.count());
     }
 
-    @Test
+@Test
     void filterFindsEditButtonInsideBillingSection() {
         page.setContent("""
             <section id="shipping">
@@ -266,7 +266,13 @@ class LocatorBasicsTest {
         Locator billingSection = page.locator("section")
             .filter(new Locator.FilterOptions().setHasText("Billing"));
 
-            //
+        // Find the Edit button inside the Billing section
+        Locator billingEdit = billingSection
+            .getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName("Edit"));
+
+        // Assert that exactly one Edit button exists
+        assertEquals(1, billingEdit.count());
     }
 
 }
