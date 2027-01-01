@@ -54,7 +54,7 @@ public class FieldInteractionTest extends BaseTest {
         firstName.fill("Jane");
         firstName.pressSequentially(" Doe"); // types one key a time, appends
 
-        assertEquals("Janet  Doe", firstName.inputValue());
+        assertEquals("Jane  Doe", firstName.inputValue());
     }
 
     @Test

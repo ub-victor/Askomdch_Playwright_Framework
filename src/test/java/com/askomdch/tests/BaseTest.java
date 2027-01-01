@@ -22,7 +22,7 @@ public abstract class BaseTest {
     @BeforeAll
     static void launchBrowser(){
         playwright = Playwright.create();
-        browser = playwright.chromium().launch(BrowserOptions.launchOptions())
+        browser = playwright.chromium().launch(BrowserOptions.launchOptions());
     }
 
     @AfterAll
