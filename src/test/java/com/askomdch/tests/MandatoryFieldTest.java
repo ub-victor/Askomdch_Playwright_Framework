@@ -11,15 +11,15 @@ import com.microsoft.playwright.Locator;
 class MandatoryFieldTest extends BaseTest {
 
     private static final String SIGNUP_HTML = """
-            <form id="signup">
-              <label for="name">Name *</label>
+        <form id="signup">
+            <label for="name">Name *</label>
                 <input id="name" type="text" required>
-              <label for="email">Email *</label>
-              <input id="email" type="email" required>
-              <label for="note">Note (optional)</label>
-              <input id="note" type="text">
-            </form>
-            """;
+            <label for="email">Email *</label>
+                <input id="email" type="email" required>
+            <label for="note">Note (optional)</label>
+                <input id="note" type="text">
+        </form>
+        """;
 
     @Test
     void emptyMandatoryFieldFailsValidation() {
