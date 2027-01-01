@@ -54,7 +54,7 @@ public class FieldInteractionTest extends BaseTest {
         firstName.fill("Jane");
         firstName.pressSequentially(" Doe"); // types one key a time, appends
 
-        assertEquals("Jane  Doe", firstName.inputValue());
+        assertEquals("Jane Doe", firstName.inputValue());
     }
 
     @Test
@@ -100,5 +100,35 @@ public class FieldInteractionTest extends BaseTest {
 
         String uploadedName = (String) photoInput.evaluate("el => el.files[0].name");
         assertEquals(photo.getFileName().toString(), uploadedName);
+    }
+
+    @Test
+    void setInputFilesClearsTheFileSelection() throws Exception {
+        page.setContent(CONTROLS_HTML);
+
+        Path photo = Files.createTempFile("fake-photo", ".txt");
+        Files.writeString(photo, "fake image bytes");
+
+        Locator photoInput = page.getByLabel("Profile photo");
+
+        // Upload a file
+        photoInput.setInputFiles(photo);
+
+        // Verify that a file is selected
+        int uploadedFiles = ((Number) photoInput.evaluate(
+            "el => el.files.length"
+        )).intValue();
+
+        assertEquals(1, uploadedFiles);
+
+        // Clear the file selection
+        photoInput.setInputFiles(new Path[0]);
+
+        // Verify that no file is selected
+        int remainingFiles = ((Number) photoInput.evaluate(
+            "el => el.files.length"
+        )).intValue();
+
+        assertEquals(0, remainingFiles);
     }
 }
