@@ -14,5 +14,12 @@ public class AssertionsTest extends BaseTest {
     """;
 
     @Test
-    
+    void playwrightAsssertionWaitsForTextToChange(){
+        page.setContent("""
+            <div id="status">Loading</div>
+            <script>
+            setTimeout(()=> document.getElementById('status').textContent= 'Ready', 1500);
+            </script>
+        """);
+    }
 }
