@@ -16,6 +16,8 @@ class MandatoryFieldTest extends BaseTest {
                 <input id="name" type="text" required>
             <label for="email">Email *</label>
                 <input id="email" type="email" required>
+            <label for="phone"> Phone *</label>
+                <input id="phone" type="tel"required>
             <label for="note">Note (optional)</label>
                 <input id="note" type="text">
         </form>
@@ -34,10 +36,13 @@ class MandatoryFieldTest extends BaseTest {
     @Test
     void filledMandatoryFieldsPassValidationAndOptionalCanBeEmpty() {
         page.setContent(SIGNUP_HTML);
+
         page.getByLabel("Name").fill("Jane Doe");
         page.getByLabel("Email").fill("jane@example.com");
+        page.getByLabel("Phone").fill("0788123456");
 
-        assertTrue((Boolean) page.locator("#signup").evaluate("f => f.checkValidity()"));
+        assertTrue((Boolean) page.locator("#signup")
+                .evaluate("f => f.checkValidity()"));
     }
 
     @Test
@@ -47,4 +52,23 @@ class MandatoryFieldTest extends BaseTest {
         // Username, Email address and Password carry the required marker
         assertEquals(3, page.locator("form.woocommerce-form-register span.required").count());
     }
+
+    @Test
+void phoneIsRequiredForSuccessfulValidation() {
+    page.setContent(SIGNUP_HTML);
+
+    page.getByLabel("Name").fill("Jane Doe");
+    page.getByLabel("Email").fill("jane@example.com");
+
+    // Phone is empty, so the form should be invalid
+    assertFalse((Boolean) page.locator("#signup")
+            .evaluate("f => f.checkValidity()"));
+
+    // Fill the missing Phone field
+    page.getByLabel("Phone").fill("0788123456");
+
+    // All mandatory fields are now filled
+    assertTrue((Boolean) page.locator("#signup")
+            .evaluate("f => f.checkValidity()"));
+}
 }

@@ -15,7 +15,7 @@ class DataDrivenFormTest {
     private static final String EMAIL_FORM = """
             <form>
               <label for="email">Email *</label>
-              <input id="email" type="email" required>
+                <input id="email" type="email" required>
             </form>
             """;
 
